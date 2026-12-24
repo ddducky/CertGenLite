@@ -1,0 +1,144 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="CertGenLite" Width="1340" Height="870" MinWidth="930" MinHeight="610" WindowStartupLocation="CenterScreen" Background="White" Foreground="#19283F" FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Line" Color="#D8DFEA"/>
+  <SolidColorBrush x:Key="Blue" Color="#2456D6"/>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="Foreground" Value="#213352"/>
+   <Setter Property="Height" Value="32"/><Setter Property="Padding" Value="11,0"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="bg" CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" RecognizesAccessKey="True"/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="#76A6FF"/><Setter TargetName="bg" Property="Opacity" Value=".83"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Opacity" Value=".62"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="bg" Property="Opacity" Value=".45"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Height" Value="32"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="6,1"/>
+   <Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="Background" Value="White"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+    <Border x:Name="bd" BorderThickness="1" CornerRadius="5" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}"><ScrollViewer x:Name="PART_ContentHost"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Blue}"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="path" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}"><Setter Property="IsReadOnly" Value="True"/><Setter Property="Background" Value="#F6F8FC"/><Setter Property="Margin" Value="0,0,6,0"/><Setter Property="FontSize" Value="12"/><Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}"/></Style>
+  <Style x:Key="h" TargetType="TextBlock"><Setter Property="FontSize" Value="16"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+  <Style x:Key="label" TargetType="TextBlock"><Setter Property="Foreground" Value="#52647E"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Width" Value="68"/></Style>
+  <Style TargetType="CheckBox"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+  <Style TargetType="ComboBox"><Setter Property="Height" Value="32"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="6,2"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+    <Grid>
+     <ToggleButton Style="{x:Null}" Cursor="Hand" IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}" Focusable="False" ClickMode="Press">
+      <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border x:Name="frame" BorderBrush="#D8DFEA" BorderThickness="1" CornerRadius="5" Background="White"><Path Data="M0,0 L4,4 8,0" Stroke="#495979" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,9,0"/></Border>
+      <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="frame" Property="BorderBrush" Value="#76A6FF"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template>
+     </ToggleButton>
+     <ContentPresenter Margin="9,0,25,0" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" IsHitTestVisible="False"/>
+     <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False"><Border Background="White" BorderBrush="#B7C7E0" BorderThickness="1" CornerRadius="4" Padding="3" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="300"><ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer></Border></Popup>
+    </Grid>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBoxItem"><Setter Property="Padding" Value="6,5"/></Style>
+  <Style TargetType="ToggleButton"><Setter Property="Height" Value="32"/><Setter Property="Width" Value="34"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToggleButton">
+    <Border BorderThickness="1" BorderBrush="#D8DFEA" Background="White" CornerRadius="5" x:Name="face"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="face" Property="Background" Value="#E6EEFF"/><Setter Property="Foreground" Value="#204CCE"/><Setter TargetName="face" Property="BorderBrush" Value="#6790EB"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="face" Property="BorderBrush" Value="#6790EB"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <DockPanel Background="White">
+  <Border DockPanel.Dock="Top" Background="#122744" Height="62" Padding="20,0">
+   <DockPanel Name="Header">
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+     <Button Name="New" Content="Новый" ToolTip="Начать с пустого макета" Background="#223B5B" BorderBrush="#3A5372" Foreground="White"/>
+     <Button Name="Demo" Content="Пример" Margin="7,0" Background="#223B5B" BorderBrush="#3A5372" Foreground="White"/>
+     <Button Name="Open" Content="Открыть проект" Margin="0,0,7,0" Background="#223B5B" BorderBrush="#3A5372" Foreground="White"/>
+     <Button Name="Save" Content="Сохранить проект" ToolTip="Ctrl+S"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Border Background="#315FE2" Width="34" Height="34" CornerRadius="8"><Grid><Rectangle Width="21" Height="15" RadiusX="2" RadiusY="2" Fill="White" Margin="0,0,0,3"/><Path Stroke="#315FE2" StrokeThickness="1.5" Data="M10,13 H24 M10,17 H17"/><Ellipse Fill="#22CFB1" Width="9" Height="9" Margin="11,10,0,0"/></Grid></Border>
+     <TextBlock Text="CertGen" Foreground="White" FontSize="21" FontWeight="SemiBold" Margin="10,1,0,0"/><TextBlock Text="Lite" Foreground="#70E0D4" FontSize="21" Margin="0,1,0,0"/>
+     <TextBlock Text="Редактор сертификатов" Foreground="#BBCBE1" Margin="20,3,0,0" VerticalAlignment="Center"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="430" MinWidth="400" MaxWidth="680"/><ColumnDefinition Width="4"/><ColumnDefinition Width="*" MinWidth="465"/></Grid.ColumnDefinitions>
+   <DockPanel>
+    <Border DockPanel.Dock="Bottom" BorderBrush="#DCE3EF" BorderThickness="0,1,0,0" Padding="18,12,18,14" Background="#F8FAFD">
+     <StackPanel>
+      <DockPanel Margin="0,0,0,10" Name="ExportOptions">
+       <TextBlock Text="Копий" Style="{StaticResource label}" Width="48"/><TextBox Name="Copies" Width="46" TextAlignment="Center" MaxLength="3" ToolTip="Копий каждой записи"/>
+       <TextBlock Text="Формат" Style="{StaticResource label}" Margin="16,0,0,0" Width="61"/><ComboBox Name="Format"/>
+      </DockPanel>
+      <ProgressBar Name="Progress" Height="5" Margin="0,0,0,6" Foreground="#2460DD" Visibility="Collapsed"/>
+      <Button Name="Start" Background="{StaticResource Blue}" BorderBrush="{StaticResource Blue}" Foreground="White" Height="42" FontSize="15"/>
+     </StackPanel>
+    </Border>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Name="Left">
+     <StackPanel Margin="18,13,16,14">
+      <DockPanel Margin="0,0,0,9">
+       <CheckBox DockPanel.Dock="Right" Name="Headers" Content="Первая строка — заголовки" FontSize="12" ToolTip="Если заголовков нет, снимите флажок до открытия таблицы"/>
+       <TextBlock Style="{StaticResource h}" Text="Файлы"/>
+      </DockPanel>
+      <DockPanel><TextBlock Style="{StaticResource label}" Text="Шаблон"/><Button DockPanel.Dock="Right" Name="ChooseImage" Content="Обзор"/><TextBox Style="{StaticResource path}" Name="ImagePath"/></DockPanel>
+      <DockPanel Margin="0,6"><TextBlock Style="{StaticResource label}" Text="Данные"/><Button DockPanel.Dock="Right" Name="ChooseData" Content="Обзор"/><TextBox Style="{StaticResource path}" Name="DataPath"/></DockPanel>
+      <DockPanel><TextBlock Style="{StaticResource label}" Text="Папка"/><Button DockPanel.Dock="Right" Name="ChooseFolder" Content="Обзор"/><TextBox Style="{StaticResource path}" Name="FolderPath"/></DockPanel>
+      <DockPanel Margin="0,14,0,8">
+       <StackPanel Orientation="Horizontal" DockPanel.Dock="Right"><Button Name="Auto" Content="Из таблицы" ToolTip="Заново создать поля по всем столбцам"/><Button Name="Add" Content="+ Поле" Foreground="{StaticResource Blue}" Margin="5,0"/><Button Name="Delete" Content="Удалить"/></StackPanel>
+       <TextBlock Style="{StaticResource h}" Name="FieldCount" Text="Поля"/>
+      </DockPanel>
+      <Border BorderThickness="1" BorderBrush="{StaticResource Line}" CornerRadius="6" Padding="2">
+       <ListBox Name="Fields" BorderThickness="0" Height="116" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+        <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Height" Value="28"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="item" Background="Transparent" CornerRadius="4" Padding="7,0"><ContentPresenter VerticalAlignment="Center"/></Border><ControlTemplate.Triggers>
+         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="item" Property="Background" Value="#F2F6FC"/></Trigger>
+         <Trigger Property="IsSelected" Value="True"><Setter TargetName="item" Property="Background" Value="#E4EDFF"/><Setter Property="Foreground" Value="#1B4EBF"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
+       </ListBox>
+      </Border>
+      <StackPanel Name="StylePanel">
+       <DockPanel Margin="0,13,0,7"><Button DockPanel.Dock="Right" Name="Insert" Content="+ Столбец" Height="28" ToolTip="Вставить значение столбца в позицию курсора"/><TextBlock Style="{StaticResource h}" Text="Текст поля"/></DockPanel>
+       <TextBox Name="Pattern" Height="40" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" ToolTip="Например, {Имя} {Фамилия} или обычный текст"/>
+       <DockPanel Margin="0,8,0,0">
+        <TextBox DockPanel.Dock="Right" Name="FontSize" Width="58" TextAlignment="Center" ToolTip="Размер в пикселях исходного шаблона"/>
+        <TextBlock DockPanel.Dock="Right" Text="px" VerticalAlignment="Center" Foreground="#61728B" Margin="9,0,5,0"/>
+        <ComboBox Name="Font" ToolTip="Шрифт"/>
+       </DockPanel>
+       <DockPanel Margin="0,8,0,0">
+        <ToggleButton Name="Bold" Content="Ж" FontWeight="Bold" ToolTip="Жирный"/><ToggleButton Name="Italic" Content="К" FontStyle="Italic" Margin="4,0" ToolTip="Курсив"/><ToggleButton Name="Underline" ToolTip="Подчёркнутый"><TextBlock TextDecorations="Underline" Text="Ч"/></ToggleButton>
+        <Button Name="Color" Margin="8,0" Padding="6,0" ToolTip="Цвет текста"><StackPanel Orientation="Horizontal"><Border Name="Swatch" Width="15" Height="15" CornerRadius="3" BorderBrush="#A1AFBD" BorderThickness="1"/><TextBlock Name="Hex" Margin="5,0,0,0" FontSize="12"/></StackPanel></Button>
+        <ComboBox Name="Align" ToolTip="Выравнивание"/>
+       </DockPanel>
+       <DockPanel Margin="0,9,0,8"><TextBlock Text="Непрозрачность" VerticalAlignment="Center"/><TextBlock DockPanel.Dock="Right" Name="Percent" Width="46" TextAlignment="Right"/><Slider Margin="10,0,0,0" Name="Alpha" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"/></DockPanel>
+       <WrapPanel><CheckBox Name="Wrap" Content="Перенос текста" Margin="0,0,18,0"/><CheckBox Name="Fit" Content="Уменьшать до рамки" ToolTip="Подбирать кегль для каждой записи отдельно"/></WrapPanel>
+      </StackPanel>
+     </StackPanel>
+    </ScrollViewer>
+   </DockPanel>
+   <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="#E2E8F1"/>
+   <DockPanel Grid.Column="2" Background="#EAF0F7" Name="Right">
+    <Border DockPanel.Dock="Top" Background="White" Padding="16,12" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+     <DockPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><TextBlock Text="Запись" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="#52647E"/><Button Name="Prev" Content="‹" FontSize="18"/><TextBox Name="Row" Width="54" Margin="5,0" TextAlignment="Center"/><TextBlock Name="Of" VerticalAlignment="Center" Margin="0,0,9,0"/><Button Name="Next" Content="›" FontSize="18"/></StackPanel>
+      <TextBlock Text="Предпросмотр" Style="{StaticResource h}" TextTrimming="CharacterEllipsis"/>
+     </DockPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="15,10">
+     <DockPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><Button Name="Minus" Content="−" Width="33" Padding="0"/><Button Margin="5,0" Name="Zoom" Width="76" Padding="0" ToolTip="Вписать в окно"/><Button Name="Plus" Content="+" Width="33" Padding="0"/></StackPanel>
+      <CheckBox Name="Frames" Content="Рамки полей" IsChecked="True" Margin="0,0,16,0"/>
+      <TextBlock Name="Dimensions" VerticalAlignment="Center" Foreground="#52647E" TextTrimming="CharacterEllipsis"/>
+     </DockPanel>
+    </Border>
+    <TextBlock Name="Hint" DockPanel.Dock="Bottom" Foreground="#435B78" TextAlignment="Center" Margin="14,0,14,18" TextWrapping="Wrap"/>
+    <ScrollViewer Name="Viewport" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Focusable="False">
+     <Border Name="Sheet" Margin="26" HorizontalAlignment="Center" VerticalAlignment="Center" Background="White">
+      <Border.Effect><DropShadowEffect BlurRadius="15" ShadowDepth="4" Direction="270" Color="#435772" Opacity=".24"/></Border.Effect>
+     </Border>
+    </ScrollViewer>
+   </DockPanel>
+  </Grid>
+ </DockPanel>
+</Window>
