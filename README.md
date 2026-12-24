@@ -1,4 +1,4 @@
-# CerGenLite
+# CertGenLite
 An automated certificate generator for Windows 10 and 11, x64, .NET Framework 4.8. 
 Unzip the archive into a regular folder and run CertGenLite.exe. No installation or Microsoft Excel is required. All data is processed on the computer.
 
